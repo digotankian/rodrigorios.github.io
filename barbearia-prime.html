@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Barber Club — Guarulhos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #080808;
+  --black2: #111111;
+  --black3: #1a1a1a;
+  --gold: #C9A84C;
+  --gold-light: #E8C96A;
+  --gold-dim: #8a6a28;
+  --white: #F5F0E8;
+  --white-dim: #a09880;
+  --gray: #2a2a2a;
+  --gray2: #3d3d3d;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: transform 0.15s ease, width 0.2s, height 0.2s;
+  opacity: 0.5;
+}
+
+/* SCROLLBAR */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--black); }
+::-webkit-scrollbar-thumb { background: var(--gold-dim); border-radius: 2px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.5rem 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(8,8,8,0.95), transparent);
+  backdrop-filter: blur(0px);
+  transition: background 0.4s, backdrop-filter 0.4s, padding 0.3s;
+}
+nav.scrolled {
+  background: rgba(8,8,8,0.97);
+  backdrop-filter: blur(12px);
+  padding: 1rem 5%;
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 4px;
+  color: var(--gold);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--white); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  color: var(--white-dim);
+  text-decoration: none;
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-cta {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 0.6rem 1.6rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all 0.3s;
+  text-decoration: none;
+}
+.nav-cta:hover { background: var(--gold); color: var(--black); }
+
+/* SECTION LABELS */
+.section-label {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+  display: flex; align-items: center; gap: 1rem;
+}
+.section-label::before {
+  content: '';
+  width: 30px; height: 1px;
+  background: var(--gold);
+}
+
+/* ===================== HERO ===================== */
+#hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  position: relative;
+  overflow: hidden;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 70% 50%, rgba(201,168,76,0.06) 0%, transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(201,168,76,0.04) 0%, transparent 50%);
+}
+.hero-grid-overlay {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(201,168,76,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+.hero-left {
+  padding: 12rem 5% 5rem;
+  display: flex; flex-direction: column; justify-content: center;
+  position: relative; z-index: 2;
+}
+.hero-eyebrow {
+  font-size: 0.7rem;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.3s forwards;
+}
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 7vw, 6.5rem);
+  line-height: 0.92;
+  letter-spacing: 2px;
+  margin-bottom: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.5s forwards;
+}
+.hero-title em { color: var(--gold); font-style: normal; }
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: var(--white-dim);
+  line-height: 1.7;
+  max-width: 420px;
+  margin-bottom: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.7s forwards;
+}
+.hero-subtitle strong { color: var(--white); }
+.hero-cta-row {
+  display: flex; align-items: center; gap: 2rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 0.9s forwards;
+}
+.btn-primary {
+  background: var(--gold);
+  color: var(--black);
+  border: none;
+  padding: 1rem 2.5rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  cursor: none;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s;
+}
+.btn-primary::before {
+  content: '';
+  position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+  transition: left 0.4s;
+}
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost {
+  color: var(--white-dim);
+  font-size: 0.8rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  display: flex; align-items: center; gap: 0.5rem;
+  transition: color 0.3s;
+}
+.btn-ghost:hover { color: var(--gold); }
+.btn-ghost svg { transition: transform 0.3s; }
+.btn-ghost:hover svg { transform: translateX(4px); }
+
+.hero-stats {
+  margin-top: 4rem;
+  display: flex; gap: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease 1.1s forwards;
+}
+.stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--gold);
+  display: block;
+}
+.stat-label {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-img-wrap {
+  width: 100%; height: 100%;
+  position: relative;
+  opacity: 0;
+  animation: fadeIn 1.2s ease 0.4s forwards;
+}
+.hero-img-placeholder {
+  width: 100%; height: 100%;
+  background: linear-gradient(135deg, #1a1a1a 0%, #111 50%, #0d0d0d 100%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 1.5rem;
+  border-left: 1px solid rgba(201,168,76,0.1);
+}
+.hero-img-placeholder .barber-icon {
+  font-size: 6rem; opacity: 0.15;
+}
+.hero-img-placeholder p {
+  font-size: 0.7rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  opacity: 0.4;
+}
+.hero-badge {
+  position: absolute; bottom: 3rem; left: -2rem;
+  background: var(--black3);
+  border: 1px solid rgba(201,168,76,0.3);
+  padding: 1.2rem 1.5rem;
+  min-width: 200px;
+  opacity: 0;
+  animation: slideRight 0.8s ease 1.3s forwards;
+}
+.hero-badge-label {
+  font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.4rem;
+}
+.hero-badge-value {
+  font-family: 'Bebas Neue', sans-serif; font-size: 2.2rem; color: var(--white); letter-spacing: 2px;
+}
+.hero-badge-sub { font-size: 0.7rem; color: var(--white-dim); }
+
+.hero-line {
+  position: absolute; left: 50%; top: 0; bottom: 0;
+  width: 1px;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.2), transparent);
+  z-index: 1;
+}
+
+/* ===================== PROBLEM ===================== */
+#problema {
+  padding: 8rem 5%;
+  background: var(--black2);
+  position: relative;
+  overflow: hidden;
+}
+#problema::before {
+  content: 'DOR';
+  position: absolute; right: -2rem; top: 50%; transform: translateY(-50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20rem;
+  color: rgba(201,168,76,0.02);
+  pointer-events: none;
+  letter-spacing: 10px;
+}
+.problem-header { max-width: 600px; margin-bottom: 5rem; }
+.problem-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: 2px;
+  margin-bottom: 1.5rem;
+}
+.problem-desc { color: var(--white-dim); font-size: 1rem; line-height: 1.8; }
+
+.problems-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.problem-card {
+  background: var(--black3);
+  padding: 3rem 2.5rem;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease, background 0.3s;
+}
+.problem-card.visible { opacity: 1; transform: translateY(0); }
+.problem-card:hover { background: #1e1e1e; }
+.problem-card::after {
+  content: '';
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.problem-card:hover::after { transform: scaleX(1); }
+.problem-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1.5rem;
+  display: block;
+  filter: grayscale(0.3);
+}
+.problem-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-weight: 700;
+  color: rgba(201,168,76,0.08);
+  position: absolute; top: 1rem; right: 1.5rem;
+  line-height: 1;
+}
+.problem-card h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 2px;
+  margin-bottom: 1rem;
+  color: var(--white);
+}
+.problem-card p { color: var(--white-dim); font-size: 0.9rem; line-height: 1.7; }
+.problem-highlight { color: var(--gold); font-weight: 500; }
+
+/* ===================== SOLUTION ===================== */
+#solucao {
+  padding: 8rem 5%;
+  position: relative;
+  overflow: hidden;
+}
+.solution-intro {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 6rem;
+}
+.solution-big {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.8rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+.solution-big em { color: var(--gold); font-style: normal; }
+
+.steps-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+}
+.steps-line {
+  position: absolute;
+  top: 3.5rem; left: 16.67%; right: 16.67%;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold));
+  opacity: 0.3;
+}
+.step {
+  padding: 0 2rem;
+  text-align: center;
+  position: relative;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.step.visible { opacity: 1; transform: translateY(0); }
+.step:nth-child(2) { transition-delay: 0.15s; }
+.step:nth-child(3) { transition-delay: 0.3s; }
+.step-circle {
+  width: 70px; height: 70px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 2rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: var(--gold);
+  background: var(--black);
+  position: relative; z-index: 1;
+  transition: background 0.3s, color 0.3s;
+}
+.step:hover .step-circle { background: var(--gold); color: var(--black); }
+.step-icon { font-size: 1.8rem; display: block; margin-bottom: 1.5rem; }
+.step h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+  color: var(--white);
+}
+.step p { font-size: 0.85rem; color: var(--white-dim); line-height: 1.7; }
+
+/* ===================== PLANS ===================== */
+#planos {
+  padding: 8rem 5%;
+  background: var(--black2);
+  position: relative;
+  overflow: hidden;
+}
+#planos::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%; transform: translateX(-50%);
+  width: 1px; height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(201,168,76,0.1), transparent);
+}
+.plans-header { text-align: center; margin-bottom: 5rem; }
+.plans-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+.plans-subtitle { color: var(--white-dim); font-size: 1rem; }
+
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: 1000px;
+  margin: 0 auto;
+  align-items: start;
+}
+.plan-card {
+  background: var(--black3);
+  padding: 3rem 2.5rem;
+  position: relative;
+  transition: transform 0.3s ease;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.plan-card.visible { opacity: 1; transform: translateY(0); }
+.plan-card:nth-child(2) { transition-delay: 0.15s; }
+.plan-card:nth-child(3) { transition-delay: 0.3s; }
+.plan-card:hover { transform: translateY(-6px); }
+.plan-card.featured {
+  background: #1a1508;
+  border: 1px solid var(--gold);
+  transform: translateY(-12px) scaleY(1.02);
+  z-index: 2;
+}
+.plan-card.featured.visible { transform: translateY(-12px) scaleY(1.02); }
+.plan-card.featured:hover { transform: translateY(-18px) scaleY(1.02); }
+.plan-badge {
+  position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  background: var(--gold);
+  color: var(--black);
+  font-size: 0.6rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+  padding: 0.35rem 1.5rem;
+  white-space: nowrap;
+}
+.plan-tier {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.plan-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 3px;
+  margin-bottom: 2rem;
+  color: var(--white);
+}
+.plan-price-wrap { margin-bottom: 2rem; }
+.plan-price-from { font-size: 0.7rem; color: var(--white-dim); display: block; margin-bottom: 0.3rem; }
+.plan-price {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.5rem;
+  font-weight: 700;
+  color: var(--gold);
+  line-height: 1;
+}
+.plan-price sup { font-size: 1.5rem; vertical-align: top; margin-top: 0.8rem; display: inline-block; }
+.plan-period { font-size: 0.75rem; color: var(--white-dim); margin-top: 0.3rem; display: block; }
+.plan-divider { border: none; border-top: 1px solid rgba(201,168,76,0.15); margin: 1.5rem 0; }
+.plan-features { list-style: none; margin-bottom: 2.5rem; }
+.plan-features li {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  padding: 0.6rem 0;
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.plan-features li:last-child { border-bottom: none; }
+.feat-icon { color: var(--gold); flex-shrink: 0; margin-top: 2px; }
+.plan-cta {
+  width: 100%;
+  padding: 1rem;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-weight: 500;
+  cursor: none;
+  text-decoration: none;
+  display: block;
+  text-align: center;
+  transition: all 0.3s;
+}
+.plan-cta-outline {
+  background: transparent;
+  border: 1px solid var(--gold-dim);
+  color: var(--gold);
+}
+.plan-cta-outline:hover { background: var(--gold-dim); color: var(--black); }
+.plan-cta-solid {
+  background: var(--gold);
+  border: 1px solid var(--gold);
+  color: var(--black);
+}
+.plan-cta-solid:hover { background: var(--gold-light); }
+
+/* ===================== COMPARISON ===================== */
+#comparativo {
+  padding: 8rem 5%;
+  position: relative;
+  overflow: hidden;
+}
+.comparison-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.comparison-left {}
+.comp-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.comp-title em { color: var(--gold); font-style: normal; }
+.comp-desc { color: var(--white-dim); font-size: 0.95rem; line-height: 1.8; max-width: 420px; }
+
+.comparison-right {}
+.bar-chart { display: flex; flex-direction: column; gap: 2rem; }
+.bar-row { }
+.bar-labels {
+  display: flex; justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.bar-label { font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase; color: var(--white-dim); }
+.bar-label.gold { color: var(--gold); }
+.bar-track {
+  height: 8px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bar-fill.regular { background: rgba(255,255,255,0.2); }
+.bar-fill.gold { background: linear-gradient(90deg, var(--gold-dim), var(--gold)); }
+.bar-fill.animated { transform: scaleX(1); }
+
+.comparison-table {
+  margin-top: 3rem;
+  border: 1px solid rgba(201,168,76,0.15);
+  overflow: hidden;
+}
+.comp-table-header {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  background: var(--black3);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+}
+.comp-th {
+  padding: 1rem 1.2rem;
+  font-size: 0.65rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--white-dim);
+  text-align: center;
+}
+.comp-th.gold-col { color: var(--gold); background: rgba(201,168,76,0.05); }
+.comp-tr {
+  display: grid; grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.comp-tr:last-child { border-bottom: none; }
+.comp-td {
+  padding: 1rem 1.2rem;
+  font-size: 0.82rem;
+  color: var(--white-dim);
+  text-align: center;
+  display: flex; align-items: center; justify-content: center;
+}
+.comp-td:first-child { text-align: left; justify-content: flex-start; color: var(--white); font-size: 0.78rem; }
+.comp-td.gold-col { background: rgba(201,168,76,0.04); }
+.comp-td .check { color: var(--gold); font-size: 1rem; }
+.comp-td .cross { color: #444; font-size: 1rem; }
+
+/* ===================== TESTIMONIALS ===================== */
+#depoimentos {
+  padding: 8rem 5%;
+  background: var(--black2);
+  position: relative;
+}
+.testimonials-header { text-align: center; margin-bottom: 5rem; }
+.testimonials-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+.testimonial-card {
+  background: var(--black3);
+  padding: 2.5rem;
+  position: relative;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.testimonial-card.visible { opacity: 1; transform: translateY(0); }
+.testimonial-card:nth-child(2) { transition-delay: 0.15s; }
+.testimonial-card:nth-child(3) { transition-delay: 0.3s; }
+.testimonial-card::before {
+  content: '"';
+  position: absolute; top: -0.5rem; right: 1.5rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 8rem;
+  color: rgba(201,168,76,0.07);
+  line-height: 1;
+}
+.testimonial-stars { color: var(--gold); font-size: 0.8rem; margin-bottom: 1.5rem; letter-spacing: 2px; }
+.testimonial-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--white);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+.testimonial-author { display: flex; align-items: center; gap: 1rem; }
+.testimonial-avatar {
+  width: 48px; height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gray), var(--gray2));
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  color: var(--gold);
+  border: 1px solid rgba(201,168,76,0.2);
+  flex-shrink: 0;
+}
+.testimonial-name { font-size: 0.85rem; font-weight: 500; color: var(--white); margin-bottom: 0.2rem; }
+.testimonial-plan { font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gold); }
+
+/* ===================== EXPERIENCE ===================== */
+#experiencia {
+  padding: 8rem 5%;
+  position: relative;
+  overflow: hidden;
+}
+.experience-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6rem;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.exp-left {}
+.exp-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 4vw, 4rem);
+  letter-spacing: 2px;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+}
+.exp-title em { color: var(--gold); font-style: normal; }
+.exp-desc { color: var(--white-dim); font-size: 0.95rem; line-height: 1.8; margin-bottom: 3rem; }
+.exp-features { display: flex; flex-direction: column; gap: 1.5rem; }
+.exp-feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  background: var(--black3);
+  border-left: 2px solid var(--gold);
+  transition: background 0.3s;
+}
+.exp-feature:hover { background: #1a1a1a; }
+.exp-feature-icon { font-size: 1.5rem; flex-shrink: 0; margin-top: 2px; }
+.exp-feature h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 2px;
+  margin-bottom: 0.4rem;
+  color: var(--white);
+}
+.exp-feature p { font-size: 0.82rem; color: var(--white-dim); line-height: 1.7; }
+
+.exp-right {}
+.exp-visual {
+  background: var(--black3);
+  border: 1px solid rgba(201,168,76,0.1);
+  padding: 3rem;
+  position: relative;
+  height: 500px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+}
+.exp-visual-bg {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1a1a1a 0%, #111 60%, #0d0d0d 100%);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10rem;
+  opacity: 0.06;
+  border: none;
+}
+.exp-visual-content { position: relative; z-index: 1; }
+.exp-visual-label {
+  font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem;
+}
+.exp-visual-stat {
+  font-family: 'Bebas Neue', sans-serif; font-size: 4rem; letter-spacing: 2px; color: var(--white); line-height: 1;
+}
+.exp-visual-desc { font-size: 0.85rem; color: var(--white-dim); margin-top: 0.5rem; }
+.exp-visual-tags {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.5rem;
+}
+.exp-tag {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--gold);
+  background: rgba(201,168,76,0.05);
+}
+
+/* ===================== FINAL CTA ===================== */
+#cta-final {
+  padding: 10rem 5%;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background: var(--black2);
+}
+.cta-bg-text {
+  position: absolute;
+  top: 50%; left: 50%; transform: translate(-50%, -50%);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(8rem, 18vw, 18rem);
+  letter-spacing: 10px;
+  color: rgba(201,168,76,0.025);
+  white-space: nowrap;
+  pointer-events: none;
+  line-height: 1;
+}
+.cta-inner { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+.cta-eyebrow {
+  font-size: 0.7rem; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 2rem;
+  display: flex; align-items: center; justify-content: center; gap: 1rem;
+}
+.cta-eyebrow::before, .cta-eyebrow::after {
+  content: ''; width: 40px; height: 1px; background: var(--gold);
+}
+.cta-headline {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 7vw, 6rem);
+  letter-spacing: 3px;
+  line-height: 1.05;
+  margin-bottom: 1.5rem;
+}
+.cta-headline em { color: var(--gold); font-style: normal; }
+.cta-sub {
+  font-size: 1rem;
+  color: var(--white-dim);
+  line-height: 1.8;
+  margin-bottom: 3.5rem;
+}
+.cta-sub strong { color: var(--white); }
+.cta-buttons { display: flex; align-items: center; justify-content: center; gap: 1.5rem; }
+.btn-large {
+  padding: 1.3rem 3.5rem;
+  font-size: 0.9rem;
+  letter-spacing: 4px;
+}
+.cta-guarantee {
+  margin-top: 2rem;
+  font-size: 0.75rem;
+  color: var(--white-dim);
+  display: flex; align-items: center; justify-content: center; gap: 0.5rem;
+}
+.cta-guarantee span { color: var(--gold); }
+
+/* ===================== FOOTER ===================== */
+footer {
+  background: var(--black);
+  border-top: 1px solid rgba(201,168,76,0.1);
+  padding: 5rem 5% 3rem;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 4rem;
+  margin-bottom: 4rem;
+}
+.footer-brand {}
+.footer-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  letter-spacing: 5px;
+  color: var(--gold);
+  display: block;
+  margin-bottom: 1.2rem;
+  text-decoration: none;
+}
+.footer-logo span { color: var(--white); }
+.footer-tagline { font-size: 0.82rem; color: var(--white-dim); line-height: 1.7; max-width: 260px; }
+.footer-col h4 {
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+}
+.footer-col ul { list-style: none; }
+.footer-col li { margin-bottom: 0.8rem; }
+.footer-col a {
+  font-size: 0.85rem;
+  color: var(--white-dim);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-col a:hover { color: var(--gold); }
+.footer-contact-item {
+  display: flex; align-items: flex-start; gap: 0.8rem;
+  margin-bottom: 1rem;
+}
+.footer-contact-item .icon { color: var(--gold); font-size: 0.9rem; flex-shrink: 0; margin-top: 2px; }
+.footer-contact-item p { font-size: 0.82rem; color: var(--white-dim); line-height: 1.5; }
+.footer-contact-item a { font-size: 0.82rem; color: var(--white-dim); text-decoration: none; transition: color 0.3s; }
+.footer-contact-item a:hover { color: var(--gold); }
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.05);
+  padding-top: 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.footer-copy { font-size: 0.75rem; color: rgba(160,152,128,0.4); }
+.footer-socials { display: flex; gap: 1rem; }
+.social-btn {
+  width: 36px; height: 36px;
+  border: 1px solid rgba(201,168,76,0.2);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white-dim);
+  text-decoration: none;
+  font-size: 0.85rem;
+  transition: all 0.3s;
+}
+.social-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes slideRight {
+  from { opacity: 0; transform: translateX(-40px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes pulse-gold {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201,168,76,0.3); }
+  50% { box-shadow: 0 0 0 12px rgba(201,168,76,0); }
+}
+
+.float { animation: floatY 4s ease-in-out infinite; }
+.pulse { animation: pulse-gold 2s ease-in-out infinite; }
+
+/* WHATSAPP FLOAT */
+.whatsapp-float {
+  position: fixed;
+  bottom: 2rem; right: 2rem;
+  z-index: 200;
+  width: 56px; height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  text-decoration: none;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+  animation: pulse-gold 2s ease-in-out infinite;
+  cursor: none;
+  transition: transform 0.3s;
+}
+.whatsapp-float:hover { transform: scale(1.1); }
+
+/* SECTION TITLE UTILITY */
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  letter-spacing: 3px;
+  margin-bottom: 1rem;
+}
+
+/* SEPARATOR */
+.gold-separator {
+  display: flex; align-items: center; gap: 1rem; margin: 2rem 0;
+}
+.gold-separator::before, .gold-separator::after {
+  content: ''; flex: 1; height: 1px; background: rgba(201,168,76,0.2);
+}
+.gold-diamond { color: var(--gold); font-size: 0.6rem; }
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  #hero { grid-template-columns: 1fr; }
+  .hero-right { display: none; }
+  .hero-left { padding: 10rem 5% 5rem; }
+  .problems-grid { grid-template-columns: 1fr; }
+  .plans-grid { grid-template-columns: 1fr; }
+  .plan-card.featured { transform: none; }
+  .plan-card.featured.visible { transform: none; }
+  .comparison-inner { grid-template-columns: 1fr; }
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .experience-layout { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 3rem; }
+  .steps-container { grid-template-columns: 1fr; }
+  .steps-line { display: none; }
+  .nav-links { display: none; }
+  .cta-buttons { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- WHATSAPP FLOAT -->
+<a href="https://wa.me/5511999999999?text=Quero%20conhecer%20os%20planos%20de%20assinatura" class="whatsapp-float" target="_blank" title="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">PRIME<span>BARBER</span></a>
+  <ul class="nav-links">
+    <li><a href="#planos">Planos</a></li>
+    <li><a href="#comparativo">Por que assinar</a></li>
+    <li><a href="#depoimentos">Clientes</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+  </ul>
+  <a href="https://wa.me/5511999999999" class="nav-cta" target="_blank">Assinar agora</a>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-overlay"></div>
+  <div class="hero-line"></div>
+
+  <div class="hero-left">
+    <p class="hero-eyebrow">✦ Guarulhos · Parque Renato Maia · Est. 2019</p>
+    <h1 class="hero-title">
+      Pare de<br>pagar por<br><em>corte.</em><br>Assine seu<br>estilo.
+    </h1>
+    <p class="hero-subtitle">
+      Corte e barba sempre em dia por um <strong>valor fixo mensal.</strong><br>
+      Como a Netflix — mas para o seu visual.
+    </p>
+    <div class="hero-cta-row">
+      <a href="#planos" class="btn-primary pulse">Quero ser membro</a>
+      <a href="#comparativo" class="btn-ghost">
+        Ver como funciona
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Membros ativos</span>
+      </div>
+      <div>
+        <span class="stat-num">4.9★</span>
+        <span class="stat-label">Avaliação Google</span>
+      </div>
+      <div>
+        <span class="stat-num">6+</span>
+        <span class="stat-label">Anos de história</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-wrap">
+      <div class="hero-img-placeholder">
+        <div class="barber-icon">✂</div>
+        <p>Imagem premium — homem elegante<br>saindo da barbearia</p>
+      </div>
+      <div class="hero-badge float">
+        <div class="hero-badge-label">A partir de</div>
+        <div class="hero-badge-value">R$99<small style="font-size:1.2rem">/mês</small></div>
+        <div class="hero-badge-sub">cortes ilimitados no plano</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROBLEM ===================== -->
+<section id="problema">
+  <div class="problem-header">
+    <div class="section-label">O Problema</div>
+    <h2 class="problem-title">Você conhece<br>essa dor.</h2>
+    <p class="problem-desc">Todo homem que se preocupa com aparência já passou por isso. E é exatamente por isso que criamos uma solução diferente.</p>
+  </div>
+
+  <div class="problems-grid">
+    <div class="problem-card" data-animate>
+      <span class="problem-icon">💸</span>
+      <span class="problem-num">01</span>
+      <h3>Gasto imprevisível</h3>
+      <p>Você gasta <span class="problem-highlight">R$85, R$90, às vezes R$100</span> por corte. Todo mês o valor muda. Nunca sabe quanto vai gastar com seu visual.</p>
+    </div>
+    <div class="problem-card" data-animate>
+      <span class="problem-icon">📅</span>
+      <span class="problem-num">02</span>
+      <h3>Horário impossível</h3>
+      <p>Liga, manda mensagem, não tem vaga. <span class="problem-highlight">Espera semanas</span> para conseguir um horário — enquanto o cabelo cresce sem controle.</p>
+    </div>
+    <div class="problem-card" data-animate>
+      <span class="problem-icon">😤</span>
+      <span class="problem-num">03</span>
+      <h3>Visual inconsistente</h3>
+      <p>Semanas sem cortar. Reuniões, encontros, eventos — você aparece <span class="problem-highlight">sem estar no seu melhor.</span> Sua imagem deveria ser uma prioridade, não um acidente.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SOLUTION ===================== -->
+<section id="solucao">
+  <div class="solution-intro">
+    <div class="section-label" style="justify-content:center">A Solução</div>
+    <h2 class="solution-big">
+      Você não paga mais<br>por corte. Você <em>assina</em><br>o seu visual.
+    </h2>
+    <p style="color:var(--white-dim); font-size:0.95rem; line-height:1.8">Um valor fixo todo mês. Horário prioritário. Cortes e barba sempre em dia. Simples assim.</p>
+  </div>
+
+  <div class="steps-container">
+    <div class="steps-line"></div>
+    <div class="step" data-animate>
+      <div class="step-circle">1</div>
+      <span class="step-icon">📋</span>
+      <h3>Escolha seu plano</h3>
+      <p>Selecione o plano ideal para sua rotina — do essencial ao VIP. Sem fidelidade, sem burocracia.</p>
+    </div>
+    <div class="step" data-animate>
+      <div class="step-circle">2</div>
+      <span class="step-icon">📱</span>
+      <h3>Agende pelo WhatsApp</h3>
+      <p>Assinantes têm prioridade no agendamento. Resposta em minutos, horário garantido.</p>
+    </div>
+    <div class="step" data-animate>
+      <div class="step-circle">3</div>
+      <span class="step-icon">✂️</span>
+      <h3>Corte no seu plano</h3>
+      <p>Apareça, sente, relaxe. Seu barbeiro já te conhece. Saia sempre no seu melhor visual.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PLANS ===================== -->
+<section id="planos">
+  <div class="plans-header">
+    <div class="section-label" style="justify-content:center">Planos de Assinatura</div>
+    <h2 class="plans-title">Escolha seu nível</h2>
+    <p class="plans-subtitle">Sem contrato de fidelidade. Cancele quando quiser.</p>
+  </div>
+
+  <div class="plans-grid">
+    <!-- ESSENCIAL -->
+    <div class="plan-card" data-animate>
+      <div class="plan-tier">Plano 01</div>
+      <div class="plan-name">Essencial</div>
+      <div class="plan-price-wrap">
+        <span class="plan-price-from">a partir de</span>
+        <div class="plan-price"><sup>R$</sup>99</div>
+        <span class="plan-period">por mês · sem fidelidade</span>
+      </div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li><span class="feat-icon">✦</span> 2 cortes de cabelo por mês</li>
+        <li><span class="feat-icon">✦</span> Agendamento via WhatsApp</li>
+        <li><span class="feat-icon">✦</span> Produto pós-corte incluso</li>
+        <li><span class="feat-icon">✦</span> Atendimento preferencial</li>
+        <li><span class="feat-icon">✦</span> Cancele a qualquer momento</li>
+      </ul>
+      <a href="https://wa.me/5511999999999?text=Quero%20o%20Plano%20Essencial" class="plan-cta plan-cta-outline" target="_blank">Assinar agora</a>
+    </div>
+
+    <!-- PREMIUM -->
+    <div class="plan-card featured" data-animate>
+      <div class="plan-badge">Mais escolhido</div>
+      <div class="plan-tier">Plano 02</div>
+      <div class="plan-name">Premium</div>
+      <div class="plan-price-wrap">
+        <span class="plan-price-from">apenas</span>
+        <div class="plan-price"><sup>R$</sup>159</div>
+        <span class="plan-period">por mês · melhor custo-benefício</span>
+      </div>
+      <hr class="plan-divider" style="border-color:rgba(201,168,76,0.3)">
+      <ul class="plan-features">
+        <li><span class="feat-icon">✦</span> Cortes <strong style="color:var(--gold)">ilimitados</strong> de cabelo</li>
+        <li><span class="feat-icon">✦</span> 2 serviços de barba por mês</li>
+        <li><span class="feat-icon">✦</span> Horário preferencial exclusivo</li>
+        <li><span class="feat-icon">✦</span> Hidratação capilar mensal</li>
+        <li><span class="feat-icon">✦</span> Produto premium pós-corte</li>
+        <li><span class="feat-icon">✦</span> Desconto em produtos da barbearia</li>
+      </ul>
+      <a href="https://wa.me/5511999999999?text=Quero%20o%20Plano%20Premium" class="plan-cta plan-cta-solid" target="_blank">Assinar agora</a>
+    </div>
+
+    <!-- VIP -->
+    <div class="plan-card" data-animate>
+      <div class="plan-tier">Plano 03</div>
+      <div class="plan-name">VIP</div>
+      <div class="plan-price-wrap">
+        <span class="plan-price-from">exclusivo</span>
+        <div class="plan-price"><sup>R$</sup>229</div>
+        <span class="plan-period">por mês · experiência completa</span>
+      </div>
+      <hr class="plan-divider">
+      <ul class="plan-features">
+        <li><span class="feat-icon">✦</span> Cortes <strong style="color:var(--gold)">ilimitados</strong> de cabelo</li>
+        <li><span class="feat-icon">✦</span> Barba <strong style="color:var(--gold)">ilimitada</strong></li>
+        <li><span class="feat-icon">✦</span> Horário VIP exclusivo</li>
+        <li><span class="feat-icon">✦</span> Tratamentos capilares mensais</li>
+        <li><span class="feat-icon">✦</span> Kit de produtos mensais</li>
+        <li><span class="feat-icon">✦</span> Barbeiro dedicado fixo</li>
+        <li><span class="feat-icon">✦</span> Whisky ou café premium no serviço</li>
+      </ul>
+      <a href="https://wa.me/5511999999999?text=Quero%20o%20Plano%20VIP" class="plan-cta plan-cta-outline" target="_blank">Assinar agora</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== COMPARISON ===================== -->
+<section id="comparativo">
+  <div class="comparison-inner">
+    <div class="comparison-left">
+      <div class="section-label">Por que assinar?</div>
+      <h2 class="comp-title">
+        Cliente comum<br>vs<br><em>Assinante</em>
+      </h2>
+      <p class="comp-desc">
+        A diferença não é só o preço. É frequência, consistência, prioridade — e a certeza de sempre estar no seu melhor.
+      </p>
+
+      <div class="comparison-table" style="margin-top:3rem">
+        <div class="comp-table-header">
+          <div class="comp-th">Critério</div>
+          <div class="comp-th">Sem assinatura</div>
+          <div class="comp-th gold-col">✦ Assinante</div>
+        </div>
+        <div class="comp-tr">
+          <div class="comp-td">Previsibilidade</div>
+          <div class="comp-td"><span class="cross">✗</span></div>
+          <div class="comp-td gold-col"><span class="check">✓</span></div>
+        </div>
+        <div class="comp-tr">
+          <div class="comp-td">Horário garantido</div>
+          <div class="comp-td"><span class="cross">✗</span></div>
+          <div class="comp-td gold-col"><span class="check">✓</span></div>
+        </div>
+        <div class="comp-tr">
+          <div class="comp-td">Economia mensal</div>
+          <div class="comp-td"><span class="cross">✗</span></div>
+          <div class="comp-td gold-col"><span class="check">✓</span></div>
+        </div>
+        <div class="comp-tr">
+          <div class="comp-td">Visual consistente</div>
+          <div class="comp-td"><span class="cross">✗</span></div>
+          <div class="comp-td gold-col"><span class="check">✓</span></div>
+        </div>
+        <div class="comp-tr">
+          <div class="comp-td">Barbeiro fixo</div>
+          <div class="comp-td"><span class="cross">✗</span></div>
+          <div class="comp-td gold-col"><span class="check">✓</span></div>
+        </div>
+        <div class="comp-tr">
+          <div class="comp-td">Prioridade no atend.</div>
+          <div class="comp-td"><span class="cross">✗</span></div>
+          <div class="comp-td gold-col"><span class="check">✓</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-right">
+      <div class="section-label">Economia real</div>
+      <h3 style="font-family:'Bebas Neue',sans-serif; font-size:1.8rem; letter-spacing:2px; margin-bottom:2.5rem; color:var(--white)">Quanto você gasta sem assinar</h3>
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-labels">
+            <span class="bar-label">Sem assinatura — R$340/mês</span>
+            <span class="bar-label" style="color:var(--white-dim)">4 cortes × R$85</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill regular" style="width:100%" data-bar></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-labels">
+            <span class="bar-label gold">Plano Premium — R$159/mês</span>
+            <span class="bar-label" style="color:var(--gold)">economia de R$181</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill gold" style="width:47%" data-bar></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-labels">
+            <span class="bar-label gold">Plano VIP — R$229/mês</span>
+            <span class="bar-label" style="color:var(--gold)">tudo ilimitado</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill gold" style="width:67%" data-bar></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:3rem; padding:2rem; background:var(--black3); border-left:3px solid var(--gold)">
+        <div style="font-size:0.65rem; letter-spacing:3px; text-transform:uppercase; color:var(--gold); margin-bottom:0.8rem">Calculando por ano</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:2.5rem; font-weight:700; color:var(--white); margin-bottom:0.3rem">
+          Até <span style="color:var(--gold)">R$2.172</span>
+        </div>
+        <p style="font-size:0.82rem; color:var(--white-dim)">de economia anual com o Plano Premium<br>vs cortes avulsos na mesma frequência.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section id="depoimentos">
+  <div class="testimonials-header">
+    <div class="section-label" style="justify-content:center">Depoimentos</div>
+    <h2 class="testimonials-title">O que nossos membros dizem</h2>
+  </div>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card" data-animate>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Melhor decisão que tomei em anos. Pago um valor fixo, não preciso mais pensar se tenho grana para cortar o cabelo. Já virei parte do clube."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">RM</div>
+        <div>
+          <div class="testimonial-name">Rafael Moura</div>
+          <div class="testimonial-plan">Plano Premium · 8 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card" data-animate>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Nunca mais fiquei descuidado. Antes ficava semanas tentando horário. Agora mando mensagem e em 10 minutos já está agendado. Vale cada centavo."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">LF</div>
+        <div>
+          <div class="testimonial-name">Lucas Ferreira</div>
+          <div class="testimonial-plan">Plano VIP · 1 ano</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card" data-animate>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Cara, eu economizo uns R$180 por mês e ainda tenho acesso a muito mais serviço. É basicamente pagar menos para ter mais. Indico para todo mundo."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">GS</div>
+        <div>
+          <div class="testimonial-name">Gabriel Santos</div>
+          <div class="testimonial-plan">Plano Premium · 5 meses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="testimonials-grid" style="margin-top:2px">
+    <div class="testimonial-card" data-animate>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"O ambiente da Prime Barber já é diferente — sofisticado, confortável. Com a assinatura VIP ainda ganho meu café toda vez. Virou meu ritual semanal."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">PL</div>
+        <div>
+          <div class="testimonial-name">Paulo Lima</div>
+          <div class="testimonial-plan">Plano VIP · 14 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card" data-animate>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Trabalho com vendas, aparência é tudo. Desde que assinei nunca mais apareci numa reunião sem estar bem cuidado. Mudou minha confiança de verdade."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">DC</div>
+        <div>
+          <div class="testimonial-name">Diego Costa</div>
+          <div class="testimonial-plan">Plano Premium · 7 meses</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card" data-animate>
+      <div class="testimonial-stars">★★★★★</div>
+      <p class="testimonial-text">"Assino o Essencial há 3 meses. Dois cortes por mês já pagam o plano. Qualidade impecável, atendimento personalizado. Não troco mais por nada."</p>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">AN</div>
+        <div>
+          <div class="testimonial-name">André Nunes</div>
+          <div class="testimonial-plan">Plano Essencial · 3 meses</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experiencia">
+  <div class="experience-layout">
+    <div class="exp-left">
+      <div class="section-label">Experiência</div>
+      <h2 class="exp-title">
+        Não é só<br>um corte.<br>É um <em>ritual.</em>
+      </h2>
+      <p class="exp-desc">
+        A Prime Barber foi construída para ser o único lugar onde homens de Guarulhos não precisam abrir mão de estilo, qualidade e conforto.
+      </p>
+      <div class="exp-features">
+        <div class="exp-feature">
+          <span class="exp-feature-icon">🛋️</span>
+          <div>
+            <h4>Ambiente exclusivo</h4>
+            <p>Espaço projetado para o conforto masculino. Cadeiras premium, iluminação certa, som ambiente selecionado.</p>
+          </div>
+        </div>
+        <div class="exp-feature">
+          <span class="exp-feature-icon">✂️</span>
+          <div>
+            <h4>Profissionais experientes</h4>
+            <p>Barbeiros com anos de experiência, especializados nos melhores cortes masculinos clássicos e modernos.</p>
+          </div>
+        </div>
+        <div class="exp-feature">
+          <span class="exp-feature-icon">🎯</span>
+          <div>
+            <h4>Atendimento personalizado</h4>
+            <p>Seu barbeiro te conhece. Sabe seu corte, seu estilo, suas preferências. Sem repetir toda vez do zero.</p>
+          </div>
+        </div>
+        <div class="exp-feature">
+          <span class="exp-feature-icon">📍</span>
+          <div>
+            <h4>Localização privilegiada</h4>
+            <p>No coração do Parque Renato Maia, bairro nobre de Guarulhos. Fácil acesso, estacionamento próximo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-right">
+      <div class="exp-visual">
+        <div class="exp-visual-bg">✦</div>
+        <div class="exp-visual-content">
+          <div class="exp-visual-label">Tempo médio de atendimento</div>
+          <div class="exp-visual-stat">45min</div>
+          <div class="exp-visual-desc">Do cumprimento ao espelho final — sem pressa, sem fila.</div>
+          <div class="exp-visual-tags">
+            <span class="exp-tag">Wi-Fi Premium</span>
+            <span class="exp-tag">Café & Drinks</span>
+            <span class="exp-tag">Produtos Nacionais</span>
+            <span class="exp-tag">Agendamento 24h</span>
+            <span class="exp-tag">Barbeiro Fixo</span>
+            <span class="exp-tag">Sem fila</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FINAL CTA ===================== -->
+<section id="cta-final">
+  <div class="cta-bg-text">PRIME</div>
+  <div class="cta-inner">
+    <div class="cta-eyebrow">Último aviso</div>
+    <h2 class="cta-headline">
+      Seu visual não<br>pode depender<br>do <em>acaso.</em>
+    </h2>
+    <p class="cta-sub">
+      Homens que se destacam têm uma coisa em comum:<br>
+      <strong>eles não deixam a aparência para depois.</strong><br>
+      Assinantes da Prime Barber estão sempre prontos.
+    </p>
+    <div class="cta-buttons">
+      <a href="https://wa.me/5511999999999?text=Quero%20garantir%20minha%20assinatura%20Prime%20Barber" class="btn-primary btn-large" target="_blank">
+        Quero garantir minha assinatura
+      </a>
+    </div>
+    <p class="cta-guarantee">
+      <span>✦</span> Sem fidelidade &nbsp;·&nbsp; <span>✦</span> Cancele quando quiser &nbsp;·&nbsp; <span>✦</span> Primeiro mês com garantia
+    </p>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="footer-logo">PRIME<span>BARBER</span></a>
+      <p class="footer-tagline">A primeira barbearia por assinatura de Guarulhos. Para homens que levam o próprio estilo a sério.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Planos</h4>
+      <ul>
+        <li><a href="#planos">Plano Essencial</a></li>
+        <li><a href="#planos">Plano Premium</a></li>
+        <li><a href="#planos">Plano VIP</a></li>
+        <li><a href="#comparativo">Comparativo</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Barbearia</h4>
+      <ul>
+        <li><a href="#experiencia">Nossa experiência</a></li>
+        <li><a href="#depoimentos">Depoimentos</a></li>
+        <li><a href="https://wa.me/5511999999999" target="_blank">Agendar horário</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <div class="footer-contact-item">
+        <span class="icon">📍</span>
+        <p>R. Exemplo, 123 — Parque Renato Maia, Guarulhos - SP</p>
+      </div>
+      <div class="footer-contact-item">
+        <span class="icon">📱</span>
+        <a href="https://wa.me/5511999999999" target="_blank">(11) 99999-9999</a>
+      </div>
+      <div class="footer-contact-item">
+        <span class="icon">🕐</span>
+        <p>Seg–Sáb: 9h–20h<br>Dom: 9h–14h</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Prime Barber Club · Guarulhos, SP · Todos os direitos reservados</p>
+    <div class="footer-socials">
+      <a href="#" class="social-btn" title="Instagram">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>
+      </a>
+      <a href="https://wa.me/5511999999999" class="social-btn" title="WhatsApp" target="_blank">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// CUSTOM CURSOR
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+let mouseX = 0, mouseY = 0;
+let ringX = 0, ringY = 0;
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+  cursor.style.transform = `translate(${mouseX - 5}px, ${mouseY - 5}px)`;
+});
+
+function animateRing() {
+  ringX += (mouseX - ringX - 18) * 0.12;
+  ringY += (mouseY - ringY - 18) * 0.12;
+  cursorRing.style.transform = `translate(${ringX}px, ${ringY}px)`;
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .plan-card, .problem-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform += ' scale(2)';
+    cursorRing.style.width = '60px';
+    cursorRing.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursorRing.style.width = '36px';
+    cursorRing.style.height = '36px';
+  });
+});
+
+// NAV SCROLL
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// INTERSECTION OBSERVER for animations
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate bars
+      if (entry.target.id === 'comparativo') {
+        setTimeout(() => {
+          document.querySelectorAll('[data-bar]').forEach(bar => {
+            bar.classList.add('animated');
+          });
+        }, 400);
+      }
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('[data-animate]').forEach(el => observer.observe(el));
+observer.observe(document.getElementById('comparativo'));
+
+// Staggered problem cards
+const problemCards = document.querySelectorAll('.problem-card');
+const problemObserver = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 150);
+    }
+  });
+}, { threshold: 0.1 });
+problemCards.forEach(card => problemObserver.observe(card));
+
+// Steps
+const steps = document.querySelectorAll('.step');
+const stepsObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add('visible');
+  });
+}, { threshold: 0.2 });
+steps.forEach(s => stepsObserver.observe(s));
+
+// Smooth hover glow on plan cards
+document.querySelectorAll('.plan-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width) * 100;
+    const y = ((e.clientY - rect.top) / rect.height) * 100;
+    card.style.setProperty('--glow-x', x + '%');
+    card.style.setProperty('--glow-y', y + '%');
+  });
+});
+
+// Parallax hero bg
+window.addEventListener('scroll', () => {
+  const scrollY = window.scrollY;
+  document.querySelector('.hero-bg').style.transform = `translateY(${scrollY * 0.3}px)`;
+});
+</script>
+</body>
+</html>
